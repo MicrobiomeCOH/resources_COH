@@ -77,11 +77,11 @@ rule make_zymo_mock_profiling_db:
 #    kraken2-build --threads {threads} --download-library viral --db $DBNAME --use-ftp
 #    kraken2-build --threads {threads} --download-library archaea --db $DBNAME --use-ftp
 
-    kraken2-build --download-taxonomy --db $DBNAME
+    kraken2-build --download-taxonomy --db $DBNAME --use-ftp
 
     wget -N https://s3.amazonaws.com/zymo-files/BioPool/D6331.refseq.zip
     # so if a build breaks, we want a clean dir to start over
-    kraken2-build --download-library UniVec_Core --db $DBNAME
+    kraken2-build --download-library UniVec_Core --db $DBNAME --use-ftp
 
     unzip D6331.refseq.zip
     mkdir D6331.refseq/tmp/
@@ -132,7 +132,7 @@ rule make_zymo_mock_spike_profiling_db:
     # we do this rm step because the snakemake outputs dont track every file in the db, just the trigger file
     # so if a build breaks, we want a clean dir to start over
 #    rm -rf $DBNAME/library/ D6331.refseq/
-    kraken2-build --download-taxonomy --db $DBNAME
+    kraken2-build --download-taxonomy --db $DBNAME --use-ftp
 
     wget -N https://s3.amazonaws.com/zymo-files/BioPool/D6331.refseq.zip
     kraken2-build --download-library UniVec_Core --db $DBNAME
